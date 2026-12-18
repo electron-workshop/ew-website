@@ -8,14 +8,14 @@ X-WR-TIMEZONE:Australia/Sydney
 BEGIN:VEVENT
 DTSTART;TZID=Australia/Sydney:20261219T140000
 DTEND;TZID=Australia/Sydney:20261221T170000
-DTSTAMP:20261121T000000Z
+DTSTAMP:20261219T000000Z
 UID:canberra-unforum-2026@electronworkshop.org
 SUMMARY:Canberra Un-forum
-LOCATION:Canberra (venue to be announced)
-DESCRIPTION:Discussions and hands-on workshops on AI and open technology for everyday people.\n\nSaturday 19 to Monday 21 December 2026. Venue to be announced.\n\nMore info: https://electronworkshop.org/canberra-unforum-2026/
+LOCATION:Assembly\, 11 Lonsdale St\, Braddon ACT 2612
+DESCRIPTION:Discussions and hands-on workshops on AI and open technology for everyday people.\n\nSaturday 19 to Monday 21 December 2026. Assembly\, 11 Lonsdale St\, Braddon ACT.\n\nMore info: https://electronworkshop.org/canberra-unforum-2026/
 URL:https://electronworkshop.org/canberra-unforum-2026/
 STATUS:TENTATIVE
-SEQUENCE:0
+SEQUENCE:1
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
