@@ -1,10 +1,12 @@
 ---
-layout: base.njk
-title: PyCon AU Chainference - Electron Workshop
-permalink: "/chainferences/pycon/"
+layout: "item.njk"
+tags: ["chainferences"]
+title: "PyCon AU"
+summary: "We were an official sponsor. Join our watch parties for the public recordings."
+logo: "/assets/images/logos/pycon-logo.svg"
+website: "https://2025.pycon.org.au/"
+order: 1
 ---
-
-# PyCon AU Chainference
 
 ## Supporting the Python community through extended engagement
 
@@ -20,7 +22,7 @@ For more details about the conference itself, visit the [official PyCon AU websi
 
 ### Watch Parties for Public Recordings
 
-We're organizing watch parties for publicly available PyCon AU recordings to continue the learning experience:
+We're organising watch parties for publicly available PyCon AU recordings to continue the learning experience:
 
 - **Extended Reach**: Make conference content accessible to those who couldn't attend in person
 - **Community Building**: Create shared viewing experiences in local communities
@@ -41,4 +43,4 @@ Contact us at [team@electronworkshop.com.au](mailto:team@electronworkshop.com.au
 
 ## Why Chainference for PyCon AU
 
-Chainference allows us to support the Python community's ongoing development without interfering with the conference organizers' work. By focusing on post-event engagement, we help extend the impact of PyCon AU beyond its dates.
+Chainference allows us to support the Python community's ongoing development without interfering with the conference organisers' work. By focusing on post-event engagement, we help extend the impact of PyCon AU beyond its dates.

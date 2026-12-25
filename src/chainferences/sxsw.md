@@ -1,10 +1,12 @@
 ---
-layout: base.njk
-title: SXSW Sydney Chainference - Electron Workshop
-permalink: "/chainferences/sxsw/"
+layout: "item.njk"
+tags: ["chainferences"]
+title: "SXSW Sydney"
+summary: "Local meetups for attendees to reconnect and follow up in their own cities."
+logo: "/assets/images/logos/67c4e80db279c10646838a08_sxsw-black.png"
+website: "https://www.sxswsydney.com/"
+order: 4
 ---
-
-# SXSW Sydney Chainference
 
 ## Connecting creative industries professionals beyond the event
 

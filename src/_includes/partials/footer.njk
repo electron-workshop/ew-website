@@ -1,0 +1,19 @@
+{% set train = footerGears %}
+<footer id="footer-main">
+<svg class="footer-gears" viewBox="0 0 {{ train.width }} {{ train.height }}" width="{{ train.width }}" height="{{ train.height }}" aria-hidden="true">
+<rect class="ground" x="-10" y="{{ train.ground }}" width="{{ train.width + 20 }}" height="{{ train.height }}"/>
+{% for g in train.gears %}
+<g transform="translate({{ g.x }} {{ g.y }})"><g data-turn="{{ g.ratio }}" data-start="{{ g.start }}" transform="rotate({{ g.start }})"><path d="{{ g.path }}"/>{% if g.hub == "atom" %}{% for a in [0, 60, 120] %}<ellipse class="line" rx="{{ g.r * 0.62 }}" ry="{{ g.r * 0.24 }}" transform="rotate({{ a }})"/>{% endfor %}<circle class="dot" r="{{ g.r * 0.1 }}"/>{% elif g.hub == "holes" %}{% for a in [0, 60, 120, 180, 240, 300] %}<circle class="hole" cx="{{ g.r * 0.52 }}" r="{{ g.r * 0.17 }}" transform="rotate({{ a }})"/>{% endfor %}<circle class="dot" r="{{ g.r * 0.16 }}"/>{% else %}<circle class="line" r="{{ g.r * 0.55 }}"/><path class="line" d="M0 {{ g.r * -0.55 }}V{{ g.r * 0.55 }}M{{ g.r * -0.55 }} 0H{{ g.r * 0.55 }}"/><circle class="dot" r="{{ g.r * 0.14 }}"/>{% endif %}</g></g>
+{% endfor %}
+</svg>
+<div class="footer-body"><div class="container">
+<div class="footer-top">
+<div><p class="signoff">See you Sunday</p><p><span data-next-sunday="long">{{ sprintHelpers.nextCheckin.date | longDate }}</span>, 10 am, online and at Inspire9.</p></div>
+<a class="btn btn-light" href="{{ sprintHelpers.defaults.online }}">Join on eVenue</a>
+</div>
+<div class="footer-foot">
+<ul>{% for item in navbar.items %}{% if item.footer %}<li><a href="{{ item.href }}">{{ item.title }}</a></li>{% endif %}{% endfor %}</ul>
+<small>© {{ global.currentYear }} {{ site.title }}. <a href="https://github.com/electron-workshop/ew-website">Open source on GitHub</a></small>
+</div>
+</div></div>
+</footer>

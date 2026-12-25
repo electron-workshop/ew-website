@@ -1,0 +1,24 @@
+---
+layout: base.njk
+---
+<article class="entry">
+<div class="entry-main">
+<h1>{{ title }}</h1>
+<p class="entry-kind d-lg-none">{{ eventDate | dateRange(endDate) }}{% if location %}, {{ location }}{% endif %}</p>
+{% if (endDate or eventDate) | isOver %}{% include "partials/eventOver.njk" %}{% endif %}
+{% if description %}<p class="lead">{{ description }}</p>{% endif %}
+{% if image %}<img src="{{ image }}" alt="" class="img-fluid rounded-2 mb-4">{% endif %}
+{{ content | safe }}
+</div>
+<aside class="entry-side">
+<dl class="facts">
+<dt>When</dt><dd>{{ eventDate | dateRange(endDate) }}{% if startTime %}<br>{{ startTime }}{% if endTime %} to {{ endTime }}{% endif %}{% endif %}</dd>
+{% if location %}<dt>Where</dt><dd>{% if locationLink %}<a href="{{ locationLink }}">{{ location }}</a>{% else %}{{ location }}{% endif %}</dd>{% endif %}
+{% set day = collections.awareness | entryBySlug(awareness) %}
+{% if day %}<dt>Part of</dt><dd><a href="{{ day.url }}">{{ day.data.title }}</a></dd>{% endif %}
+</dl>
+{% if externalUrl %}<a class="btn btn-primary" href="{{ externalUrl }}">Event website</a>{% endif %}
+{% set orgs = collections.organisations | bySlugs(hosts) %}{% if orgs.length %}<h2 class="h5 mt-4">Run with</h2><div class="org-logos">{% for org in orgs %}{% include "partials/orgLogo.njk" %}{% endfor %}</div>{% endif %}
+<p class="mt-4"><a href="/events/">All events</a></p>
+</aside>
+</article>

@@ -1,0 +1,13 @@
+{# SpaceClub's list of a content type's entries, using this site's own cards #}
+{% set listEntries = collections[listType] | byOrder %}
+{% if (listLimit or "all") != "all" %}{% set listEntries = listEntries | head(listLimit | int) %}{% endif %}
+{% if listTitle %}<h2>{{ listTitle }}</h2>{% endif %}
+{% if listType == "offerings" %}
+<ul class="offerings">{% for offering in listEntries %}{% include "partials/offeringCard.njk" %}{% endfor %}</ul>
+{% else %}
+<ul class="tiles">
+{% for entry in listEntries %}
+<li><a class="card-link" href="{{ entry.url }}">{% if entry.data.logo %}<span class="tile-logo"><img src="{{ entry.data.logo }}" alt="" loading="lazy"></span>{% endif %}<strong>{{ entry.data.title }}</strong></a>{% if entry.data.summary %}<p>{{ entry.data.summary }}</p>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}

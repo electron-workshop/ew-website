@@ -1,14 +1,18 @@
 {
-  "name": "eleventy-bootstrap-site",
-  "version": "1.5.0",
+  "name": "ew-website",
+  "version": "2.0.0",
   "private": true,
+  "description": "Electron Workshop, a SpaceClub site. Its content lives in src/ and its settings in spaceclub.json; everything else comes from the spaceclub package.",
   "scripts": {
     "dev": "npx @11ty/eleventy --serve --quiet",
-    "build": "npx @11ty/eleventy",
-    "start": "npm run dev"
+    "start": "npx @11ty/eleventy --serve",
+    "build": "npx @11ty/eleventy && (npx pagefind --site _site || echo \"Search index failed\")",
+    "serve": "node node_modules/spaceclub/server/index.cjs",
+    "list": "node scripts/list-content.js --pretty"
   },
   "dependencies": {
-    "@11ty/eleventy": "^3.0.0",
-    "pagefind": "^1.4.0"
+    "@11ty/eleventy": "^3.1.2",
+    "pagefind": "1.5.2",
+    "spaceclub": "^2.2.0"
   }
 }

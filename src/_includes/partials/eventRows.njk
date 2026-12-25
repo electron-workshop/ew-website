@@ -1,0 +1,5 @@
+<ul class="rows">
+{% for event in rows %}
+<li><span class="when">{{ event.data.eventDate | dateRange(event.data.endDate) }}</span><span class="what"><a class="card-link" href="{{ event.url }}">{{ event.data.title }}</a>{% if event.data.description %}<small>{{ event.data.description }}</small>{% endif %}</span><span class="where">{{ event.data.location }}</span></li>
+{% endfor %}
+</ul>

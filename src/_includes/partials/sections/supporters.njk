@@ -1,0 +1,10 @@
+<section class="band flush" id="supporters">
+<div class="container">
+{% if sectionTitle %}{% include "partials/sectionHead.njk" %}{% endif %}
+<div class="supporters">
+{% for group in [["Infrastructure sponsor", collections.organisations | withValue("sponsor", "Infrastructure")], ["Service sponsors", collections.organisations | withValue("sponsor", "Services")], ["Partners and collaborators", collections.organisations | withRole("partner")]] %}
+{% if group[1].length %}<div><h3>{{ group[0] }}</h3><div class="org-logos">{% for org in group[1] %}{% include "partials/orgLogo.njk" %}{% endfor %}</div></div>{% endif %}
+{% endfor %}
+</div>
+</div>
+</section>

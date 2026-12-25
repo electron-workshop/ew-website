@@ -9,3 +9,5 @@ posts/.obsidian/core-plugins.json
 posts/.obsidian/workspace.json
 .env
 .netlify/
+.playwright-mcp/
+.DS_Store

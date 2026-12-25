@@ -1,9 +1,14 @@
 ---
-layout: base.njk
-title: Onboarding & Support
-permalink: "/offering/onboarding/"
+layout: "item.njk"
+tags: ["offerings"]
+title: "Onboarding & Support"
+kind: "Getting started"
+summary: "Help to move your lists and files across and get your first campaigns and spaces set up."
+icon: "life-preserver"
+group: "Service"
+resource: []
+support: []
+order: 7
 ---
 
 Migration assistance for lists and files, plus walkthrough sessions for your coordinators.
-
-<p class="mt-4"><a href="/network/" class="text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Back to Network</a></p>

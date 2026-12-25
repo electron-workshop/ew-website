@@ -1,0 +1,8 @@
+{% set entryData = { month: month, week: week, weekday: weekday } %}
+<dl class="facts">
+<dt>Next one</dt><dd>{{ entryData | nextAwareness | longDate }}</dd>
+<dt>Every year</dt><dd>{{ week | ordinal }} {{ weekday }} of {{ month }}</dd>
+</dl>
+{% if website %}<a class="btn btn-primary" href="{{ website }}">Official website</a>{% endif %}
+{% if pdf %}<p class="mt-3"><a href="{{ pdf }}">{{ pdfTitle or "Pamphlet (PDF)" }}</a></p>{% endif %}
+<p class="mt-4"><a href="/calendar/">See the whole year</a></p>

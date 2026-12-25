@@ -1,0 +1,12 @@
+{% set updates = providerUpdates | matching("offering", page.fileSlug) %}
+{% if updates.length %}
+<section class="after"><h2>Provider updates</h2>
+<p>Advisories and maintenance notices from our providers that touch EW-hosted services.</p>
+<ul class="rows">
+{% for u in updates %}{% set org = collections.organisations | entryBySlug(u.organisation) %}
+<li><span class="when">{{ u.date | dateRange }}</span><span class="what"><a href="{{ u.url }}">{{ u.title }}</a><small>{{ u.summary }}</small></span><span class="where">{{ org.data.title }}, {{ u.status | lower }}</span></li>
+{% endfor %}
+</ul></section>
+{% endif %}
+<section class="after"><h2>{{ "Other services" if group == "Service" else "Other solutions" }}</h2>
+<ul class="offerings">{% for offering in collections.offerings | withValue("group", group) | byOrder | othersThan(page.fileSlug, 3) %}{% include "partials/offeringCard.njk" %}{% endfor %}</ul></section>

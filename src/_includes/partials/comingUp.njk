@@ -1,0 +1,5 @@
+<h2 class="next-title">Coming up</h2>
+<ol class="next">
+<li><a class="card-link" href="/sprints/">Sunday check-in</a><span data-next-sunday>{{ sprintHelpers.nextCheckin.date | dateRange }}</span><small>10 am, online and at Inspire9</small></li>
+{% for n in collections.events | comingUp(collections.awareness, 3) %}<li><a class="card-link" href="{{ n.url }}">{{ n.title }}</a><span>{{ n.when }}</span><small>{{ n.note }}</small></li>{% endfor %}
+</ol>

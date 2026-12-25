@@ -1,0 +1,11 @@
+<section class="band steel" id="gatherings">
+{% include "partials/roller.njk" %}
+<div class="container">
+{% include "partials/sectionHead.njk" %}
+{% set soon = collections.events | upcoming %}
+{% if soon.length %}<h3>Next</h3>{% set rows = soon %}{% include "partials/eventRows.njk" %}{% endif %}
+<h3>Recent</h3>
+{% set rows = collections.events | past | withoutValue("inNetwork", true) | head(5) %}{% include "partials/eventRows.njk" %}
+<p class="more"><a href="/events/">All events</a></p>
+</div>
+</section>

@@ -1,0 +1,4 @@
+{% if updatesForm %}
+{% set form = { heading: "Get " + title + " updates", description: "Leave your email and we'll let you know what's planned.", formName: updatesForm, formId: updatesForm, emailId: updatesForm + "Email", buttonText: "Subscribe" } %}
+{% include "partials/updatesForm.njk" %}
+{% endif %}

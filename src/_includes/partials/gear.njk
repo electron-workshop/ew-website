@@ -1,0 +1,12 @@
+{% set months = collections.awareness | yearGear(thememonths) %}
+<figure class="year-gear">
+<svg viewBox="-206 -206 412 412" role="group" aria-label="The year as a gear, one segment per month">
+{% for m in months %}
+<a href="/calendar/#{{ m.month | lower }}" class="month{% if m.items.length %} has-items{% endif %}" data-month="{{ loop.index0 }}" aria-label="{{ m.month }}{% for i in m.items %}, {{ i.title }}{% endfor %}"><path d="{{ m.path }}"/><text x="{{ m.label[0] }}" y="{{ m.label[1] }}" dy=".35em">{{ m.short }}</text></a>
+{% endfor %}
+<g class="atom" aria-hidden="true"><ellipse rx="56" ry="21"/><ellipse rx="56" ry="21" transform="rotate(60)"/><ellipse rx="56" ry="21" transform="rotate(120)"/><circle r="9"/></g>
+</svg>
+<figcaption aria-live="polite">
+{% for m in months %}{% if m.items.length %}<div data-caption="{{ loop.index0 }}" hidden><strong>{{ m.month }}</strong> {% for i in m.items %}<a href="{{ i.url }}">{{ i.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</div>{% else %}<div data-caption="{{ loop.index0 }}" hidden><strong>{{ m.month }}</strong> Sunday check-ins as usual</div>{% endif %}{% endfor %}
+</figcaption>
+</figure>

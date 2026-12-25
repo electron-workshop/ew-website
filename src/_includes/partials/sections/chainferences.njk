@@ -1,0 +1,12 @@
+<section class="band steel" id="chainferences">
+{% include "partials/roller.njk" %}
+<div class="container">
+{% include "partials/sectionHead.njk" %}
+<ul class="tiles four">
+{% for c in collections.chainferences | byOrder %}
+<li><a class="card-link" href="{{ c.url }}"><span class="tile-logo"><img src="{{ c.data.logo }}" alt="" loading="lazy"></span><strong>{{ c.data.title }}</strong></a><p>{{ c.data.summary }}</p></li>
+{% endfor %}
+</ul>
+{% if page.url != "/chainference/" %}<p class="more"><a href="/chainference/">How chainferences work</a></p>{% endif %}
+</div>
+</section>

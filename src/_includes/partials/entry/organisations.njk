@@ -1,0 +1,5 @@
+<dl class="facts">
+<dt>Role</dt><dd><ul class="plain">{% if member %}<li>Network member</li>{% endif %}{% if provider %}<li>Provider</li>{% endif %}{% if sponsor %}<li>{{ sponsor }} sponsor</li>{% endif %}{% if partner %}<li>Partner and collaborator</li>{% endif %}</ul></dd>
+</dl>
+{% if website %}<a class="btn btn-primary" href="{{ website }}">Visit website</a>{% endif %}
+<p class="mt-4"><a href="/network/">Back to the network</a></p>

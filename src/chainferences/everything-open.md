@@ -1,10 +1,12 @@
 ---
-layout: base.njk
-title: Everything Open Chainference - Electron Workshop
-permalink: "/chainferences/everything-open/"
+layout: "item.njk"
+tags: ["chainferences"]
+title: "Everything Open"
+summary: "A fringe event, a Linux Victoria breakfast, and help with calls for sessions in 2023 and 2025."
+logo: "/assets/images/logos/everything-open.png"
+website: "https://2026.everythingopen.au/"
+order: 3
 ---
-
-# Everything Open Chainference
 
 Everything Open is approaching, and we're excited to support this premier open-source conference through Chainference initiatives that complement the main event.
 

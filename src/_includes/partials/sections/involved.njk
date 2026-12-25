@@ -1,0 +1,16 @@
+{% set sub = "2" if sectionLevel == "1" else "3" %}
+<div class="gears" aria-hidden="true"></div>
+<section class="band orange" id="get-involved">
+<div class="container">
+{% include "partials/sectionHead.njk" %}
+{% if page.url == "/connect/" %}
+{% include "partials/connectForms.njk" %}
+<h2 class="ways">Other ways in</h2>
+{% set sub = "3" %}
+<ul class="pathways">{% for p in pathways %}<li><h{{ sub }}>{{ p.title }}</h{{ sub }}><p>{{ p.text }}</p><a class="card-link" href="{{ '#contact' if p.href == '/connect/' else p.href }}">{{ p.button }}</a></li>{% endfor %}</ul>
+{% else %}
+<ul class="pathways">{% for p in pathways %}<li><h{{ sub }}>{{ p.title }}</h{{ sub }}><p>{{ p.text }}</p><a class="card-link" href="{{ '#contact' if p.href == '/connect/' else p.href }}">{{ p.button }}</a></li>{% endfor %}</ul>
+{% include "partials/connectForms.njk" %}
+{% endif %}
+</div>
+</section>

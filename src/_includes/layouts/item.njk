@@ -1,0 +1,19 @@
+---
+layout: base.njk
+---
+{# One entry of a content type. The heading, logo and text are the same for every type;
+   partials/entry/<type>.njk adds what only that type has. #}
+{% set type = tags | contentTypeOf(contentTypes) %}
+<article class="entry">
+<div class="entry-main">
+{% if logo %}<img class="entry-logo{% if darkLogo %} on-dark{% endif %}" src="{{ logo }}" alt="">{% endif %}
+<h1>{{ title }}</h1>
+{% if kind %}<p class="entry-kind">{{ kind }}</p>{% endif %}
+{% if summary %}<p class="lead">{{ summary }}</p>{% endif %}
+{{ content | safe }}
+</div>
+<aside class="entry-side">
+{% if type %}{% include "partials/entry/" + type.name + ".njk" ignore missing %}{% endif %}
+</aside>
+</article>
+{% if type %}{% include "partials/entry/" + type.name + "-after.njk" ignore missing %}{% endif %}

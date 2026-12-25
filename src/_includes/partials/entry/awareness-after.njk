@@ -1,0 +1,18 @@
+{% set dayEvents = collections.events | withValue("awareness", page.fileSlug) %}
+<section class="after"><h2>Community events</h2>
+{% if dayEvents.length %}{% set rows = dayEvents %}{% include "partials/eventRows.njk" %}{% else %}<p>No events listed yet. Add the first one below.</p>{% endif %}
+</section>
+<section class="after">
+<details class="form-panel"><summary>Add an event</summary>
+<p>Know of an event for {{ title }}? We review each one before it appears here.</p>
+<form name="awareness-event-submission" method="POST" netlify novalidate class="needs-validation">
+<input type="hidden" name="daySlug" value="{{ page.fileSlug }}"><input type="hidden" name="dayTitle" value="{{ title }}">
+<div class="visually-hidden" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
+<div class="row g-3">
+{% for f in [["name","Event name","text",true],["url","Event link","url",false],["date","Date","date",true],["time","Start time","time",false],["timezone","Timezone","text",true],["city","City","text",true],["country","Country","text",true],["language","Languages","text",true]] %}
+<div class="col-12 col-md-6"><label class="form-label" for="event-{{ f[0] }}">{{ f[1] }}{% if not f[3] %} (optional){% endif %}</label><input type="{{ f[2] }}" class="form-control" id="event-{{ f[0] }}" name="{{ f[0] }}"{% if f[0] == "country" %} value="Australia"{% endif %}{% if f[3] %} required{% endif %}><div class="invalid-feedback">Please fill this in.</div></div>
+{% endfor %}
+<div class="col-12"><label class="form-label" for="event-description">Description (optional)</label><textarea class="form-control" id="event-description" name="description" rows="3"></textarea></div>
+<div class="col-12"><button class="btn btn-primary" type="submit">Submit event</button></div>
+</div></form></details></section>
+{% include "partials/entry/updates.njk" %}

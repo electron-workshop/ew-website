@@ -1,5 +1,16 @@
 {
   "title": "Electron Workshop",
-  "description": "Shared, privacy-respecting infrastructure for community groups.",
-  "baseUrl": "/"
+  "description": "A meeting ground for community organisers, ecosystem thinkers and open innovators building the open tech commons.",
+  "logo": "/assets/ElectronWorkshopLogo-transparent.svg",
+  "favicon": "/assets/favicon.ico",
+  "baseUrl": "/",
+  "timezone": "Australia/Melbourne",
+  "dateFormat": "dddd, D MMMM YYYY",
+  "searchTitle": "Search",
+  "searchPlaceholder": "Search events, offerings and pages...",
+  "url": "https://electronworkshop.org",
+  "matomo": {
+    "url": "https://analytics.electronworkshop.com.au/",
+    "siteId": "1"
+  }
 }

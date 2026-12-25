@@ -1,31 +1,39 @@
-[
-  {
-    "title": "Home",
-    "href": "/"
-  },
-  {
-    "title": "Network",
-    "href": "/network/",
-    "footer": true
-  },
-  {
-    "title": "Sprints",
-    "href": "/initiatives/sprints/",
-    "footer": true
-  },
-  {
-    "title": "Calendar",
-    "href": "/calendar/",
-    "footer": true
-  },
-  {
-    "title": "About",
-    "href": "/about/",
-    "footer": true
-  },
-  {
-    "title": "Connect",
-    "href": "/connect/",
-    "footer": true
-  }
-]
+{
+  "items": [
+    {
+      "title": "Check-ins",
+      "href": "/sprints/",
+      "footer": true
+    },
+    {
+      "title": "Network",
+      "href": "/network/",
+      "footer": true
+    },
+    {
+      "title": "Offerings",
+      "href": "/offerings/",
+      "footer": true
+    },
+    {
+      "title": "Projects",
+      "href": "/projects/",
+      "footer": true
+    },
+    {
+      "title": "Calendar",
+      "href": "/calendar/",
+      "footer": true
+    },
+    {
+      "title": "About",
+      "href": "/about/",
+      "footer": true
+    },
+    {
+      "title": "Get involved",
+      "href": "/connect/",
+      "footer": true
+    }
+  ]
+}

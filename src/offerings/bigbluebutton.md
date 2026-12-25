@@ -1,12 +1,15 @@
 ---
-layout: base.njk
-title: BigBlueButton — Video Conferencing
-permalink: "/offering/bigbluebutton/"
+layout: "item.njk"
+tags: ["offerings"]
+title: "BigBlueButton"
+kind: "Video conferencing"
+summary: "Open source web conferencing and virtual classroom, with a shared whiteboard, breakout rooms and recordings."
+icon: "camera-video"
+logo: "/assets/images/logos/bigbluebutton.svg"
+group: "Solution"
+resource: ["serversaurus"]
+support: ["electron-workshop"]
+order: 2
 ---
 
-{% set logo = '/assets/images/logos/bigbluebutton.svg' %}
-{% if logo %}<p><img src="{{ logo }}" alt="BigBlueButton logo" style="max-height:56px"></p>{% endif %}
-
-Open‑source virtual classroom and web conferencing, built for teaching and community sessions. Real‑time audio, video, screen sharing, and slides with whiteboard annotation, plus chat, polling, and breakout rooms — with recordings for later playback.
-
-<p class="mt-4"><a href="/network/" class="text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Back to Network</a></p>
+Open‑source virtual classroom and web conferencing, built for teaching and community sessions. Real‑time audio, video, screen sharing, and slides with whiteboard annotation, plus chat, polling, and breakout rooms, with recordings for later playback.

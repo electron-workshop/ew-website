@@ -1,0 +1,14 @@
+{% for g in [["Resources from", "resource"], ["Support from", "support"]] %}
+{% set provided = collections.offerings | providedBy(page.fileSlug, g[1]) %}
+{% if provided.length %}
+<section class="after"><h2>{{ g[0] }} {{ title }}</h2>
+<ul class="offerings">{% for offering in provided %}{% include "partials/offeringCard.njk" %}{% endfor %}</ul></section>
+{% endif %}
+{% endfor %}
+{% set hosted = collections.events | hostedBy(page.fileSlug) %}
+{% if hosted.length %}
+<section class="after"><h2>Events with {{ title }}</h2>
+{% set rows = hosted %}{% include "partials/eventRows.njk" %}</section>
+{% endif %}
+<section class="after panel members"><h2>{{ "Other members" if member else "Members of the network" }}</h2>
+<ul>{% for org in collections.organisations | withRole("member") %}{% if org.fileSlug != page.fileSlug %}{% include "partials/member.njk" %}{% endif %}{% endfor %}</ul></section>

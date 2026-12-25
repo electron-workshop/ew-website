@@ -10,10 +10,11 @@ eleventyExcludeFromCollections: true
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Moved — Electron Workshop</title>
+  <title>Moved: Electron Workshop</title>
   <meta http-equiv="refresh" content="0; url={{ r.to }}">
   <link rel="canonical" href="https://electronworkshop.org{{ r.to }}">
   <meta name="robots" content="noindex">
+  <script>location.replace({{ r.to | dump | safe }} + location.search + location.hash)</script>
 </head>
 <body>
   <p>This page is now at <a href="{{ r.to }}">{{ r.to }}</a>.</p>
