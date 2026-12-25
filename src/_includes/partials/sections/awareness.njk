@@ -1,0 +1,10 @@
+<section class="band" id="awareness">
+<div class="container">
+{% include "partials/sectionHead.njk" %}
+<ul class="tiles">
+{% for day in collections.awareness | byOrder %}
+<li><a class="card-link" href="{{ day.url }}"><span class="tile-logo"><img src="{{ day.data.logo }}" alt="" loading="lazy"></span><strong>{{ day.data.title }}</strong></a><p>{{ day.data | nextAwareness | longDate }}</p></li>
+{% endfor %}
+</ul>
+</div>
+</section>

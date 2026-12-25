@@ -1,0 +1,313 @@
+{
+  "items": [
+    {
+      "name": "organisations",
+      "label": "Organisations",
+      "singular": "Organisation",
+      "icon": "diagram-3",
+      "description": "Everyone in and around the Electron Network: members, providers, sponsors and partners.",
+      "fields": [
+        {
+          "name": "summary",
+          "label": "One-line description",
+          "type": "text"
+        },
+        {
+          "name": "logo",
+          "label": "Logo",
+          "type": "image"
+        },
+        {
+          "name": "icon",
+          "label": "Icon",
+          "type": "image",
+          "hint": "A square mark, shown in a circle in the members list"
+        },
+        {
+          "name": "darkLogo",
+          "label": "Logo needs a dark background",
+          "type": "yesno"
+        },
+        {
+          "name": "website",
+          "label": "Website",
+          "type": "link"
+        },
+        {
+          "name": "member",
+          "label": "Network member",
+          "type": "yesno"
+        },
+        {
+          "name": "provider",
+          "label": "Provides offerings",
+          "type": "yesno"
+        },
+        {
+          "name": "sponsor",
+          "label": "Sponsors",
+          "type": "choice",
+          "options": [
+            "Infrastructure",
+            "Services"
+          ],
+          "hint": "Leave empty if not a sponsor"
+        },
+        {
+          "name": "partner",
+          "label": "Partner or collaborator",
+          "type": "yesno"
+        },
+        {
+          "name": "order",
+          "label": "Order",
+          "type": "number",
+          "hint": "Lower numbers show first"
+        }
+      ]
+    },
+    {
+      "name": "offerings",
+      "label": "Offerings",
+      "singular": "Offering",
+      "icon": "box-seam",
+      "description": "Tools and services for groups in the network.",
+      "fields": [
+        {
+          "name": "kind",
+          "label": "What it is",
+          "type": "text",
+          "hint": "e.g. Video conferencing"
+        },
+        {
+          "name": "summary",
+          "label": "Summary",
+          "type": "longtext",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "label": "Icon",
+          "type": "icon"
+        },
+        {
+          "name": "logo",
+          "label": "Logo",
+          "type": "image"
+        },
+        {
+          "name": "group",
+          "label": "Solution or service",
+          "type": "choice",
+          "options": [
+            "Solution",
+            "Service"
+          ],
+          "required": true,
+          "hint": "A solution is a tool we run. A service is help from people."
+        },
+        {
+          "name": "resource",
+          "label": "Resource providers",
+          "type": "list",
+          "hint": "Who provides the servers or the thing itself: file names in Organisations, e.g. serversaurus"
+        },
+        {
+          "name": "support",
+          "label": "Support providers",
+          "type": "list",
+          "hint": "Who sets it up and helps people use it: file names in Organisations, e.g. electron-workshop"
+        },
+        {
+          "name": "order",
+          "label": "Order",
+          "type": "number",
+          "hint": "Lower numbers show first"
+        }
+      ]
+    },
+    {
+      "name": "awareness",
+      "label": "Awareness days",
+      "singular": "Awareness day",
+      "icon": "globe",
+      "description": "Global days that set the themes for our year.",
+      "fields": [
+        {
+          "name": "summary",
+          "label": "Summary",
+          "type": "longtext",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "label": "Icon",
+          "type": "icon"
+        },
+        {
+          "name": "logo",
+          "label": "Logo",
+          "type": "image"
+        },
+        {
+          "name": "month",
+          "label": "Month",
+          "type": "choice",
+          "options": [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December"
+          ],
+          "required": true
+        },
+        {
+          "name": "week",
+          "label": "Which one in the month",
+          "type": "number",
+          "hint": "3 means the third"
+        },
+        {
+          "name": "weekday",
+          "label": "Weekday",
+          "type": "choice",
+          "options": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "name": "website",
+          "label": "Official website",
+          "type": "link"
+        },
+        {
+          "name": "pdf",
+          "label": "Pamphlet link",
+          "type": "link"
+        },
+        {
+          "name": "pdfTitle",
+          "label": "Pamphlet name",
+          "type": "text"
+        },
+        {
+          "name": "updatesForm",
+          "label": "Updates form name",
+          "type": "text",
+          "hint": "Leave empty for no sign-up form"
+        },
+        {
+          "name": "order",
+          "label": "Order",
+          "type": "number",
+          "hint": "Lower numbers show first"
+        }
+      ]
+    },
+    {
+      "name": "chainferences",
+      "label": "Chainferences",
+      "singular": "Chainference",
+      "icon": "link-45deg",
+      "description": "Local follow-on events and watch parties around major conferences.",
+      "fields": [
+        {
+          "name": "summary",
+          "label": "Summary",
+          "type": "longtext",
+          "required": true
+        },
+        {
+          "name": "logo",
+          "label": "Logo",
+          "type": "image"
+        },
+        {
+          "name": "website",
+          "label": "Conference website",
+          "type": "link"
+        },
+        {
+          "name": "updatesForm",
+          "label": "Updates form name",
+          "type": "text",
+          "hint": "Leave empty for no sign-up form"
+        },
+        {
+          "name": "order",
+          "label": "Order",
+          "type": "number",
+          "hint": "Lower numbers show first"
+        }
+      ]
+    },
+    {
+      "name": "projects",
+      "label": "Projects",
+      "singular": "Project",
+      "icon": "tools",
+      "description": "Open source and community projects from our check-ins.",
+      "fields": [
+        {
+          "name": "summary",
+          "label": "Summary",
+          "type": "longtext",
+          "required": true
+        },
+        {
+          "name": "logo",
+          "label": "Logo",
+          "type": "image"
+        },
+        {
+          "name": "icon",
+          "label": "Icon",
+          "type": "icon",
+          "hint": "Shown when there is no logo"
+        },
+        {
+          "name": "people",
+          "label": "Organisations behind it",
+          "type": "list",
+          "hint": "File names in Organisations"
+        },
+        {
+          "name": "help",
+          "label": "Help wanted",
+          "type": "text",
+          "hint": "e.g. Looking for testers"
+        },
+        {
+          "name": "website",
+          "label": "Website",
+          "type": "link"
+        },
+        {
+          "name": "repo",
+          "label": "Source code",
+          "type": "link"
+        },
+        {
+          "name": "order",
+          "label": "Order",
+          "type": "number",
+          "hint": "Lower numbers show first"
+        }
+      ]
+    }
+  ]
+}

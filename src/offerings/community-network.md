@@ -1,9 +1,14 @@
 ---
-layout: base.njk
-title: Community Network Benefits
-permalink: "/offering/community-network/"
+layout: "item.njk"
+tags: ["offerings"]
+title: "Community Network Benefits"
+kind: "Federation"
+summary: "Shared knowledge, co-learning and optional cross-promotion with like-minded groups."
+icon: "people"
+group: "Service"
+resource: []
+support: []
+order: 8
 ---
 
 Join a federation of community groups for shared knowledge and optional cross‑promotion.
-
-<p class="mt-4"><a href="/network/" class="text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Back to Network</a></p>

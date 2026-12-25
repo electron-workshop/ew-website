@@ -1,0 +1,8 @@
+{% for g in [["Resource", resource, "Who provides it"], ["Support", support, "Who helps you use it"]] %}
+{% set orgs = collections.organisations | bySlugs(g[1]) %}
+{% if orgs.length %}<h2 class="h5">{{ g[0] }}</h2><p class="mb-0">{{ g[2] }}</p>
+<div class="org-logos">{% for org in orgs %}{% include "partials/orgLogo.njk" %}{% endfor %}</div>{% endif %}
+{% endfor %}
+<p>Available to groups in the network, pro bono or at minimal cost.</p>
+<a class="btn btn-primary" href="/connect/">Ask about this</a>
+<p class="mt-4"><a href="/offerings/">All offerings</a></p>

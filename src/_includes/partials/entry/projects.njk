@@ -1,0 +1,6 @@
+{% set orgs = collections.organisations | bySlugs(people) %}
+{% if orgs.length %}<h2 class="h5">By</h2><div class="org-logos">{% for org in orgs %}{% include "partials/orgLogo.njk" %}{% endfor %}</div>{% endif %}
+{% if help %}<p><strong>{{ help }}</strong></p>{% endif %}
+{% if website %}<a class="btn btn-primary" href="{{ website }}">Visit website</a>{% endif %}
+{% if repo %}<p class="mt-3"><a href="{{ repo }}">Source code</a></p>{% endif %}
+<p class="mt-4"><a href="/projects/">All projects</a></p>

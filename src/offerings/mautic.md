@@ -1,12 +1,15 @@
 ---
-layout: base.njk
-title: Mautic — Email & Journeys
-permalink: "/offering/mautic/"
+layout: "item.njk"
+tags: ["offerings"]
+title: "Mautic"
+kind: "Email newsletters and journeys"
+summary: "Newsletters and segmented campaigns on an open source stack. Your group gets its own login."
+icon: "envelope"
+logo: "/assets/images/logos/mautic.svg"
+group: "Solution"
+resource: []
+support: []
+order: 3
 ---
 
-{% set logo = '/assets/images/logos/mautic.svg' %}
-{% if logo %}<p><img src="{{ logo }}" alt="Mautic — Email & Journeys logo" style="max-height:56px"></p>{% endif %}
-
 Manage subscribers, templates, segments, and automations. We’ll provision your login and help you send your first campaign.
-
-<p class="mt-4"><a href="/network/" class="text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Back to Network</a></p>

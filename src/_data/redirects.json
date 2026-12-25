@@ -1,4 +1,42 @@
 [
-  { "from": "/canberra-unforum/", "to": "/canberra-unforum-2026/", "note": "Always the current Canberra Un-forum: move it when the next edition is announced" },
-  { "from": "/posts/canberra-unforum/", "to": "/canberra-unforum-2026/", "note": "Old address of the 2025 page" }
+  {
+    "from": "/canberra-unforum/",
+    "to": "/canberra-unforum-2026/",
+    "note": "Always the current Canberra Un-forum: move it when the next edition is announced"
+  },
+  {
+    "from": "/posts/canberra-unforum/",
+    "to": "/canberra-unforum-2026/",
+    "note": "Old address of the 2025 page"
+  },
+  {
+    "from": "/posts/unforum/",
+    "to": "/un-forum/",
+    "note": "Older copy of the March 2026 page"
+  },
+  {
+    "from": "/initiatives/",
+    "to": "/network/",
+    "note": "Merged into the homepage and Network"
+  },
+  {
+    "from": "/initiatives/electron-network/",
+    "to": "/network/",
+    "note": "Now the Network page"
+  },
+  {
+    "from": "/initiatives/sprints/",
+    "to": "/sprints/",
+    "note": "Shorter address"
+  },
+  {
+    "from": "/contact/",
+    "to": "/connect/",
+    "note": "One contact page"
+  },
+  {
+    "from": "/engage/",
+    "to": "/connect/",
+    "note": "One contact page"
+  }
 ]

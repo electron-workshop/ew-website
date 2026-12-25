@@ -1,0 +1,7 @@
+<section class="band" id="about">
+<div class="container">
+{% include "partials/sectionHead.njk" %}
+<div class="story">{% for t in timeline %}<div><h3>{{ t.title }}</h3><p>{{ t.text | nl2br | safe }}</p></div>{% endfor %}</div>
+<p class="more"><a href="/about/">More about us</a></p>
+</div>
+</section>

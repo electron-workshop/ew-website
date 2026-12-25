@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Bring your project",
+    "text": "Working on something open source or for a community? Demo it at a Sunday check-in, make progress together and find collaborators. It doesn't need to be finished, just open.",
+    "href": "/sprints/",
+    "button": "See the check-ins"
+  },
+  {
+    "title": "Contribute your skills",
+    "text": "Work alongside project owners on real problems. No commitment beyond a Sunday.",
+    "href": "/sprints/",
+    "button": "Join a check-in"
+  },
+  {
+    "title": "Shape a gathering",
+    "text": "Host an Un-forum session, start a chainference around a conference, or help one happen.",
+    "href": "/connect/",
+    "button": "Propose or volunteer"
+  },
+  {
+    "title": "Connect your organisation",
+    "text": "Bring your group into the Electron Network to share capacity and pick up causes you couldn't carry alone.",
+    "href": "/connect/",
+    "button": "Get in touch"
+  },
+  {
+    "title": "Enable the commons",
+    "text": "Policy makers, funders and partners: help amplify what communities are already building.",
+    "href": "/connect/",
+    "button": "Reach out"
+  }
+]

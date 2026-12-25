@@ -1,0 +1,12 @@
+---
+layout: base.njk
+title: Events
+description: Upcoming and past Electron Workshop events.
+permalink: "/events/"
+---
+<div class="section-head"><h1>Events</h1><p>Un-forums, awareness days and gatherings with groups in the network.</p></div>
+{% set soon = collections.events | upcoming %}
+{% if soon.length %}<h2>Upcoming</h2>
+{% set rows = soon %}{% include "partials/eventRows.njk" %}{% else %}<div class="callout"><div><h2>Upcoming</h2><p>The next gathering hasn't been announced yet. Sunday check-ins run every week.</p></div><a class="btn btn-primary" href="/sprints/">See the check-ins</a><a class="btn btn-outline-secondary" href="/calendar/">See the calendar</a></div>{% endif %}
+<h2 class="mt-5">Past</h2>
+{% set rows = collections.events | past %}{% include "partials/eventRows.njk" %}

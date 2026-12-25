@@ -1,0 +1,28 @@
+{% set sub = "2" if sectionLevel == "1" else "3" %}
+<section class="band steel" id="check-ins">
+{% include "partials/roller.njk" %}
+<div class="container">
+{% include "partials/sectionHead.njk" %}
+<div class="split">
+<div class="next-checkin">
+<h{{ sub }}>Next check-in</h{{ sub }}>
+<p class="big-date" data-next-sunday="long">{{ sprintHelpers.nextCheckin.date | longDate }}</p>
+<dl class="facts">
+<div><dt>Time</dt><dd>10 am, every Sunday</dd></div>
+<div><dt>Online</dt><dd>On eVenue</dd></div>
+{% for venue in sprintHelpers.venues %}<div><dt>In person</dt><dd><a href="{{ venue.mapUrl }}">{{ venue.name }}, {{ venue.city }}</a></dd></div>{% endfor %}
+{% if sprintHelpers.nextCheckin.activity %}{% set act = sprintHelpers.nextCheckin.activity %}<div><dt>This week</dt><dd><a href="{{ act.url }}">{{ act.title }}</a>. {{ act.description }}</dd></div>{% endif %}
+</dl>
+<div class="actions"><a class="btn btn-primary" href="{{ sprintHelpers.defaults.online }}">Join on eVenue</a>{% if page.url != "/sprints/" %}<a class="btn btn-outline-secondary" href="/sprints/">More about check-ins</a>{% else %}<a class="btn btn-outline-secondary" href="/projects/">Find a project to help</a>{% endif %}</div>
+</div>
+<div class="flow">
+<h{{ sub }}>What happens</h{{ sub }}>
+<dl>
+<div><dt>What moved</dt><dd>Share what happened on your project this week: progress, blockers and learnings.</dd></div>
+<div><dt>Work in the open</dt><dd>Bring a project, lend your skills to one, or simply watch and meet people.</dd></div>
+<div><dt>What's next</dt><dd>Upcoming events, themed months and anything to flag for the week ahead.</dd></div>
+</dl>
+</div>
+</div>
+</div>
+</section>

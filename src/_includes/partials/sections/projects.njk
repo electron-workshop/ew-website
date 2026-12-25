@@ -1,0 +1,12 @@
+{% set sub = "2" if sectionLevel == "1" else "3" %}
+<section class="band" id="projects">
+<div class="container">
+{% include "partials/sectionHead.njk" %}
+<ul class="projects">
+{% for project in collections.projects | byOrder %}
+<li><div class="offering-top"><span class="offering-mark">{% if project.data.logo %}<img src="{{ project.data.logo }}" alt="" loading="lazy">{% else %}<i class="bi bi-{{ project.data.icon or 'tools' }}" aria-hidden="true"></i>{% endif %}</span><h{{ sub }}><a class="card-link" href="{{ project.url }}">{{ project.data.title }}</a></h{{ sub }}></div><p>{{ project.data.summary }}</p>{% if project.data.help %}<p><strong>{{ project.data.help }}</strong></p>{% endif %}<div class="providers"><div><span>By</span>{% for org in collections.organisations | bySlugs(project.data.people) %}{% include "partials/orgLogo.njk" %}{% endfor %}</div></div></li>
+{% endfor %}
+<li class="yours"><div class="offering-top"><span class="offering-mark" aria-hidden="true">+</span><h{{ sub }}><a class="card-link" href="/sprints/">Your project</a></h{{ sub }}></div><p>Working on something open? Bring it to a Sunday check-in and we'll list it here.</p></li>
+</ul>
+</div>
+</section>

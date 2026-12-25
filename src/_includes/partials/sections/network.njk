@@ -1,0 +1,26 @@
+{% set sub = "2" if sectionLevel == "1" else "3" %}
+<section class="band steel" id="network">
+{% include "partials/roller.njk" %}
+<div class="container">
+{% include "partials/sectionHead.njk" %}
+<div class="network">
+<div class="latest">
+<h{{ sub }}>Latest</h{{ sub }}>
+<ul>
+{% for event in collections.events | withValue("inNetwork", true) | newest | head(4) %}
+<li><img src="{{ event.data.image }}" alt="" loading="lazy"><div><a href="{{ event.url }}">{{ event.data.shortTitle or event.data.title }}</a><span>{{ event.data.eventDate | dateRange(event.data.endDate) }}</span><small>{{ event.data.location }}</small></div></li>
+{% endfor %}
+</ul>
+</div>
+<div class="members">
+<h{{ sub }}>Members</h{{ sub }}>
+<ul>
+{% for org in collections.organisations | withRole("member") %}
+{% include "partials/member.njk" %}
+{% endfor %}
+<li><a href="/connect/"><span class="disc plus" aria-hidden="true">+</span><span class="name">Add your group</span></a></li>
+</ul>
+</div>
+</div>
+</div>
+</section>

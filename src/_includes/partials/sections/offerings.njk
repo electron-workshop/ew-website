@@ -1,0 +1,13 @@
+{% set sub = "2" if sectionLevel == "1" else "3" %}
+{% set cardLevel = "3" if sectionLevel == "1" else "4" %}
+<section class="band" id="offerings">
+<div class="container">
+{% include "partials/sectionHead.njk" %}
+{% for g in [["Solution", "Solutions", "Open source tools, hosted and looked after for your group."], ["Service", "Services", "Help from people, when a tool isn't the hard part."]] %}
+<div class="offering-group" id="{{ g[1] | lower }}">
+<div class="group-head"><h{{ sub }}>{{ g[1] }}</h{{ sub }}><p>{{ g[2] }}</p></div>
+<ul class="offerings">{% for offering in collections.offerings | withValue("group", g[0]) | byOrder %}{% include "partials/offeringCard.njk" %}{% endfor %}</ul>
+</div>
+{% endfor %}
+</div>
+</section>

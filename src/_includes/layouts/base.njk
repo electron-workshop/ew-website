@@ -1,136 +1,82 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title data-pagefind-meta="title[content]" data-pagefind-index="true">
-      {{ title | default(site.title) }}
-    </title>
-    <meta name="title" content="{{ title | default(site.title) }}" data-pagefind-meta="title[content]" data-pagefind-index="true" />
-    <meta
-      name="description"
-      content="{{ description | default(site.description) }}"
-      data-pagefind-meta="description[content]"
-    />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
-      rel="stylesheet"
-    />
-    <link href="/assets/css/styles.css" rel="stylesheet" />
-    <link rel="icon" href="/assets/favicon.ico" type="image/x-icon" />
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="{{ title | default(site.title) }}" />
-    <meta
-      property="og:description"
-      content="{{ description | default(site.description) }}"
-    />
-    {% if preview_image %}
-    <meta property="og:image" content="{{ preview_image }}" />
-    {% else %}
-    <meta
-      property="og:image"
-      content="https://electronworkshop.org/assets/images/eworkshop-website-preview.webp"
-    />
-    {% endif %}
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content="https://electronworkshop.org/"
-    />
-    
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="{{ title | default(site.title) }}" />
-    <meta
-      name="twitter:description"
-      content="{{ description | default(site.description) }}"
-    />
-    {% if preview_image %}
-    <meta name="twitter:image" content="{{ preview_image }}" />
-    {% else %}
-    <meta
-      name="twitter:image"
-      content="https://electronworkshop.org/assets/images/eworkshop-website-preview.webp"
-    />
-    {% endif %}
-  </head>
-  <!-- Matomo -->
-  <script>
-    var _paq = (window._paq = window._paq || [])
-    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-    _paq.push(["trackPageView"])
-    _paq.push(["enableLinkTracking"])
-    ;(function () {
-      var u = "//analytics.electronworkshop.com.au/"
-      _paq.push(["setTrackerUrl", u + "matomo.php"])
-      _paq.push(["setSiteId", "1"])
-      var d = document,
-        g = d.createElement("script"),
-        s = d.getElementsByTagName("script")[0]
-      g.async = true
-      g.src = u + "matomo.js"
-      s.parentNode.insertBefore(g, s)
-    })()
-  </script>
-  <!-- End Matomo Code -->
-
-  <body class="bg-body">
-    <div>
-      {% include "partials/navbar.njk" %}
-
-      <div data-pagefind-body>
-        <span class="visually-hidden">
-          {{ title | default(site.title) }} {{ description |
-          default(site.description) }} {% if not description %} — {{ content |
-          striptags | replace("\n", " ") | truncate(240, true, "") }} {% endif %} {% if tags %}
-          {{tags | join(' ')}} {% endif %}
-        </span>
-      </div>
-
-      <main class="pt-3 pt-md-5">
-        <div class="container">{{ content | safe }}
-
-        </div>
-      </main>
-    </div>
-
-    <div>
-      <div class="gear-transition" aria-hidden="true"></div>
-      <footer class="py-4 mt-auto pt-5 bg-primary text-white">
-        <div
-          class="container d-flex flex-wrap justify-content-between align-items-center gap-3 pt-5"
-        >
-          <div class="">
-            <div class="">
-              © {{ global.currentYear }}
-              <a href="/" class="text-decoration-none fw-semibold  text-white">{{ site.title }}</a>
-            </div>
-            <div>
-              <a class="small fs-6 text-decoration-none  text-white" href="https://github.com/electron-workshop/ew-website">
-                <i class="bi bi-github me-2"></i>View on Github
-              </a>
-            </div>
-          </div>
-          <div class="d-flex gap-3 flex-wrap">
-            {% for item in navbar %} {% if item.footer %}
-            <a
-              href="{{ item.href }}"
-              class="text-decoration-none small fw-semibold text-white"
-            >
-              {{ item.title }}
-            </a>
-            {% endif %} {% endfor %}
-          </div>
-        </div>
-      </footer>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/assets/js/search.js" defer></script>
-  </body>
+<html lang="en" data-bs-theme="{{ 'light' if spaceclubLook.modes == 'both' else spaceclubLook.modes }}">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+{% if spaceclubLook.modes == "both" %}
+<script>
+// light or dark: the visitor's own choice, else their device's, set before the page draws
+(function () {
+  var root = document.documentElement, saved;
+  try { saved = localStorage.getItem("spaceclub-mode"); } catch (e) {}
+  root.setAttribute("data-bs-theme", saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  window.spaceclubToggleMode = function () {
+    var next = root.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-bs-theme", next);
+    try { localStorage.setItem("spaceclub-mode", next); } catch (e) {}
+  };
+})();
+</script>
+{% endif %}
+<title data-pagefind-meta="title[content]" data-pagefind-index="true">
+{% if page.url == "/" %}{{ site.title }}: {{ title }}{% else %}{{ title | default(site.title) }} | {{ site.title }}{% endif %}
+</title>
+<meta name="title" content="{{ title | default(site.title) }}" data-pagefind-meta="title[content]" data-pagefind-index="true"/>
+<meta name="description" content="{{ description | default(summary) | default(site.description) }}" data-pagefind-meta="description[content]"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+<link href="/assets/css/styles.css" rel="stylesheet"/>
+<link href="/assets/css/workshop.css" rel="stylesheet"/>
+{% if spaceclubLookCss %}<style>{{ spaceclubLookCss | safe }}</style>{% endif %}
+<meta property="og:title" content="{{ title | default(site.title) }}"/>
+<meta property="og:description" content="{{ description | default(summary) | default(site.description) }}"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="{{ site.url }}{{ page.url }}"/>
+<meta property="og:image" content="{{ preview_image | default(site.url + '/assets/images/eworkshop-website-preview.webp') }}"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="{{ site.favicon }}" type="image/x-icon"/>
+{% if spaceclub.features.rss %}{% for feed in spaceclubFeeds %}
+<link rel="alternate" type="application/atom+xml" href="{{ feed.url }}" title="{{ site.title }}: {{ feed.title }}"/>
+{% endfor %}{% endif %}
+{% if site.matomo and site.matomo.url and site.matomo.siteId %}
+<!-- Matomo: set by Mission Control when the site is launched -->
+<script>
+var _paq = window._paq = window._paq || [];
+_paq.push(['trackPageView']);
+_paq.push(['enableLinkTracking']);
+(function() {
+var u={{ site.matomo.url | dump | safe }};
+_paq.push(['setTrackerUrl', u+'matomo.php']);
+_paq.push(['setSiteId', {{ site.matomo.siteId | dump | safe }}]);
+var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+})();
+</script>
+{% endif %}
+</head>
+<body class="bg-body">
+<div>
+{% include "partials/navbar.njk" %}
+<div data-pagefind-body>
+<span class="visually-hidden">
+{{ title | default(site.title) }}
+{{ description |
+default(site.description) }}
+{% if not description %}
+. {{ content |
+striptags | replace("\n", " ") | truncate(240, true, "") }}
+{% endif %}
+</span>
+</div>
+<a class="visually-hidden-focusable" href="#main" id="skip">Skip to content</a>
+<main id="main">
+{% if sections %}{{ content | safe }}{% else %}<div class="container page-body">{{ content | safe }}</div>{% endif %}
+</main>
+</div>
+{% include "partials/footer.njk" %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/search.js" defer></script>
+<script src="/assets/js/workshop.js" defer></script>
+{% if spaceclub.features.webmcp %}<script src="/assets/js/webmcp.js" defer></script>{% endif %}
+</body>
 </html>

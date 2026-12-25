@@ -1,0 +1,42 @@
+{
+  "preset": "community",
+  "features": {
+    "events": true,
+    "posts": true,
+    "contentTypes": true,
+    "search": true,
+    "gallery": true,
+    "forms": true,
+    "rss": true,
+    "webmcp": true
+  },
+  "look": {
+    "modes": "light",
+    "colours": {
+      "light": {
+        "primary": "#c8481f",
+        "secondary": "#1f2a2e",
+        "text": "#1f2a2e",
+        "link": "#b03d19",
+        "border": "#cfd8da"
+      },
+      "dark": {}
+    },
+    "navbar": {
+      "layout": "classic",
+      "show": {
+        "logo": true,
+        "title": false,
+        "search": true
+      }
+    },
+    "footer": {
+      "divider": "none",
+      "dividerSvg": null,
+      "colours": {
+        "background": "#1f2a2e",
+        "text": "#ffffff"
+      }
+    }
+  }
+}

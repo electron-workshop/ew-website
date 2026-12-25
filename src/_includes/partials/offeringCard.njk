@@ -1,0 +1,10 @@
+<li class="offering">
+<div class="offering-top"><span class="offering-mark">{% if offering.data.logo %}<img src="{{ offering.data.logo }}" alt="" loading="lazy">{% else %}<i class="bi bi-{{ offering.data.icon or 'box-seam' }}" aria-hidden="true"></i>{% endif %}</span>
+<div><h{{ cardLevel or "3" }}><a class="card-link" href="{{ offering.url }}">{{ offering.data.title }}</a></h{{ cardLevel or "3" }}>{% if offering.data.kind %}<p class="kind">{{ offering.data.kind }}</p>{% endif %}</div></div>
+<p>{{ offering.data.summary }}</p>
+{% if offering.data.resource.length or offering.data.support.length %}
+<div class="providers">
+{% for g in [["Resource", offering.data.resource], ["Support", offering.data.support]] %}{% set orgs = collections.organisations | bySlugs(g[1]) %}{% if orgs.length %}<div><span>{{ g[0] }}</span>{% for org in orgs %}{% include "partials/orgLogo.njk" %}{% endfor %}</div>{% endif %}{% endfor %}
+</div>
+{% endif %}
+</li>
