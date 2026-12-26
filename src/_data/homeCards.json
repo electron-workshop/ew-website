@@ -2,11 +2,20 @@
   {
     "cardType": "whatsOnEcosystem",
     "featured": true,
+    "title": "Document Freedom Day — March 2027",
+    "text": "Wednesday 17 March 2027 | Open document standards: read, write and share documents with the tools of your choice, free from lock-in",
+    "href": "/awareness/document-freedom-day/",
+    "button": "About the day",
+    "tags": ["open-standards", "open-source", "digital-freedom", "free"]
+  },
+  {
+    "cardType": "whatsOnEcosystem",
     "title": "Canberra Un-forum — December 2026",
     "text": "Saturday 19 to Monday 21 December 2026 | Assembly, Braddon and online | Workshops, conversations and an unconference",
     "href": "/canberra-unforum-2026/",
     "button": "Details and updates",
-    "tags": ["tech", "open-source", "local-ai", "free"]
+    "tags": ["tech", "open-source", "local-ai", "free"],
+    "past": true
   },
   {
     "cardType": "whatsOnEcosystem",
