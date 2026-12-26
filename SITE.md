@@ -154,6 +154,8 @@ Defined in `src/_data/navbar.json`. Items with `"footer": true` also appear in t
 
 Set `"featured": true` on a card + any of the event types to show it in the Featured section at the top of the homepage. Only one featured card should be active at a time.
 
+A featured card about an awareness day can add `"awareness": "<slug>"` (a slug from `awarenessdays.json`): it then shows that day's logo and colours.
+
 Set `"display": false` to hide a card without deleting it.
 
 ### `awarenessdays.json` — dateRule types
@@ -162,6 +164,8 @@ Set `"display": false` to hide a card without deleting it.
 { "type": "nth", "week": 3, "weekday": "Wednesday", "month": "March" }
 { "type": "fixed", "month": "August", "day": 25 }
 ```
+
+A day may carry its logo's colours, `"colours": { "main": "#09CA61", "accent": "#FF6A27" }`: its page then shows the logo whole on a panel in those colours, and a featured card can use them. The colours are light, so text on them stays dark (`#0b1728`).
 
 Set `"dateRule": null` and use `dateRuleText` for a human-readable fallback when the date rule is unknown.
 

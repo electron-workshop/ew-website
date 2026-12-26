@@ -11,7 +11,20 @@ eleventyComputed:
 ---
 
 {# ── BANNER ───────────────────────────────────────────────────────────────── #}
-{% if day.banner %}
+{# A day with colours (awarenessdays.json) shows its logo whole, on a panel in
+   its own colours; the bar underneath carries its main colour and the accent. #}
+{% set c = day.colours %}
+{% if day.banner and c %}
+  <div class="mb-4 rounded overflow-hidden shadow-sm" style="background: {{ c.main }}1f;">
+    <div class="d-flex align-items-center justify-content-center px-4 py-5">
+      <img src="{{ day.banner }}" alt="{{ day.title }}" class="img-fluid" style="max-height: 140px;">
+    </div>
+    <div class="d-flex" style="height: 8px;">
+      <div style="flex: 3; background: {{ c.main }};"></div>
+      <div style="flex: 1; background: {{ c.accent }};"></div>
+    </div>
+  </div>
+{% elif day.banner %}
   <div class="mb-4 rounded overflow-hidden shadow" style="max-height: 300px;">
     <img src="{{ day.banner }}" alt="{{ day.title }}" class="w-100 object-fit-cover" style="max-height: 300px;">
   </div>
@@ -36,14 +49,14 @@ eleventyComputed:
     {% endif %}
   </div>
   <div class="col-12 col-md-4">
-    <div class="card border-primary border-opacity-50 shadow-sm text-center">
+    <div class="card border-primary border-opacity-50 shadow-sm text-center"{% if c %} style="border: 2px solid {{ c.main }} !important;"{% endif %}>
       <div class="card-body py-4">
         <p class="text-primary fw-bold text-uppercase mb-2 small" style="letter-spacing:.06em;">Next Occurrence</p>
         {% if day.dateRule %}
           <p class="h5 fw-bold mb-1">{{ day.dateRule | awarenessDate }}</p>
           <p class="text-secondary small mb-2">{{ day.dateRuleText }}</p>
           {% if day.dateRule | awarenessIsUpcoming(60) %}
-            <span class="badge bg-primary">Coming soon</span>
+            <span class="badge {% if not c %}bg-primary{% endif %}"{% if c %} style="background: {{ c.accent }}; color: #0b1728;"{% endif %}>Coming soon</span>
           {% endif %}
         {% else %}
           <p class="h6 fw-semibold mb-1">{{ day.dateRuleText }}</p>
